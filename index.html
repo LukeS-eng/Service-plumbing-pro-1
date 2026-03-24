@@ -1,0 +1,219 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Service Plumbing Pro – Bozeman, MT</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color: #1a1a1a; background: #fff; }
+
+
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 48px; border-bottom: 1px solid #e8e8e8; background: #fff; position: sticky; top: 0; z-index: 100; }
+  .nav-logo { font-size: 18px; font-weight: 700; color: #1a1a1a; }
+  .nav-phone { font-size: 15px; font-weight: 700; color: #c47b1a; text-decoration: none; }
+
+
+  .hero { background: #1a2332; color: #fff; padding: 120px 48px; text-align: center; }
+  .hero-badge { display: inline-block; background: rgba(196,123,26,0.2); color: #f5a623; font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 6px 16px; border-radius: 20px; margin-bottom: 24px; }
+  .hero h1 { font-size: 56px; font-weight: 700; letter-spacing: -1px; margin-bottom: 20px; line-height: 1.1; }
+  .hero p { font-size: 20px; color: rgba(255,255,255,0.65); margin-bottom: 40px; max-width: 480px; margin-left: auto; margin-right: auto; }
+  .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: #c47b1a; color: #fff; padding: 16px 36px; font-size: 17px; font-weight: 700; border-radius: 8px; text-decoration: none; display: inline-block; }
+  .btn-secondary { background: transparent; color: #fff; padding: 16px 36px; font-size: 17px; font-weight: 600; border-radius: 8px; text-decoration: none; border: 2px solid rgba(255,255,255,0.25); display: inline-block; }
+
+
+  .trust-bar { display: flex; justify-content: center; gap: 56px; padding: 36px 48px; background: #f7f4ef; flex-wrap: wrap; border-bottom: 1px solid #e8e4dc; }
+  .trust-item { text-align: center; }
+  .trust-item .number { font-size: 28px; font-weight: 700; color: #c47b1a; }
+  .trust-item .label { font-size: 13px; color: #888; margin-top: 4px; }
+
+
+  .services { padding: 100px 48px; max-width: 1200px; margin: 0 auto; }
+  .section-label { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #c47b1a; margin-bottom: 12px; }
+  .section-title { font-size: 40px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 16px; color: #1a1a1a; }
+  .section-sub { font-size: 17px; color: #666; margin-bottom: 56px; max-width: 500px; }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+  .service-card { background: #fff; border: 1px solid #e8e8e8; border-radius: 12px; padding: 32px; transition: box-shadow 0.2s, transform 0.2s; }
+  .service-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.08); transform: translateY(-3px); }
+  .service-dot { width: 10px; height: 10px; background: #c47b1a; border-radius: 50%; margin-bottom: 20px; }
+  .service-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; color: #1a1a1a; }
+  .service-card p { font-size: 14px; color: #666; line-height: 1.65; }
+
+
+  .testimonials { background: #f7f4ef; padding: 100px 48px; }
+  .testimonials-inner { max-width: 1200px; margin: 0 auto; }
+  .testimonials-header { margin-bottom: 56px; }
+  .review-count { font-size: 15px; color: #c47b1a; font-weight: 700; margin-top: 8px; }
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+  .testimonial-card { background: #fff; border-radius: 12px; padding: 32px; border: 1px solid #e8e4dc; }
+  .testimonial-stars { color: #c47b1a; font-size: 15px; margin-bottom: 16px; }
+  .testimonial-card blockquote { font-size: 15px; color: #555; line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+  .testimonial-author { font-size: 14px; font-weight: 700; color: #1a1a1a; }
+  .testimonial-role { font-size: 13px; color: #999; margin-top: 3px; }
+
+
+  .contact { padding: 100px 48px; max-width: 760px; margin: 0 auto; text-align: center; }
+  .contact-card { background: #1a2332; color: #fff; border-radius: 16px; padding: 72px 48px; }
+  .contact-card .section-label { color: #f5a623; }
+  .contact-card .section-title { color: #fff; margin-bottom: 12px; }
+  .contact-card .section-sub { color: rgba(255,255,255,0.55); margin-left: auto; margin-right: auto; }
+  .contact-phone { font-size: 48px; font-weight: 700; color: #f5a623; text-decoration: none; display: block; margin: 32px 0 8px; letter-spacing: -1px; }
+  .contact-availability { font-size: 14px; color: rgba(255,255,255,0.4); margin-bottom: 36px; }
+  .contact-area { font-size: 14px; color: rgba(255,255,255,0.4); margin-top: 28px; }
+
+
+  footer { background: #111827; color: rgba(255,255,255,0.35); text-align: center; padding: 28px 48px; font-size: 13px; }
+
+
+  @media (max-width: 640px) {
+    nav { padding: 16px 20px; }
+    .hero { padding: 80px 24px; }
+    .hero h1 { font-size: 36px; }
+    .services, .testimonials, .contact { padding: 72px 24px; }
+    .trust-bar { gap: 28px; padding: 28px 20px; }
+    .contact-phone { font-size: 34px; }
+    .contact-card { padding: 48px 28px; }
+  }
+</style>
+</head>
+<body>
+
+
+<nav>
+  <div class="nav-logo">Service Plumbing Pro</div>
+  <a href="tel:4065812584" class="nav-phone">406-581-2584</a>
+</nav>
+
+
+<section class="hero">
+  <div class="hero-badge">Bozeman, MT</div>
+  <h1>Plumbing done right,<br>the first time.</h1>
+  <p>Honest prices, fast response, and quality work you can count on across Bozeman and Big Sky.</p>
+  <div class="hero-actions">
+    <a href="tel:4065812584" class="btn-primary">Call Jeff now</a>
+    <a href="#services" class="btn-secondary">See our services</a>
+  </div>
+</section>
+
+
+<div class="trust-bar">
+  <div class="trust-item">
+    <div class="number">81</div>
+    <div class="label">5-star reviews</div>
+  </div>
+  <div class="trust-item">
+    <div class="number">10+</div>
+    <div class="label">Years experience</div>
+  </div>
+  <div class="trust-item">
+    <div class="number">Same day</div>
+    <div class="label">Response available</div>
+  </div>
+  <div class="trust-item">
+    <div class="number">Local</div>
+    <div class="label">Bozeman based</div>
+  </div>
+</div>
+
+
+<section class="services" id="services">
+  <div class="section-label">What we do</div>
+  <h2 class="section-title">Full-service plumbing<br>for every job</h2>
+  <p class="section-sub">From quick repairs to full remodels, we handle it all with care and craftsmanship.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-dot"></div>
+      <h3>Plumbing additions</h3>
+      <p>New plumbing for home additions and expansions, done clean and up to code.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-dot"></div>
+      <h3>Kitchen plumbing</h3>
+      <p>Sink installation, faucets, supply lines, and dishwasher hookups done right.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-dot"></div>
+      <h3>Plumbing repairs</h3>
+      <p>Fast, reliable fixes for any plumbing issue. We show up, fix it, and stand by our work.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-dot"></div>
+      <h3>Water heaters</h3>
+      <p>Install, repair, or replace your water heater. We work with all major brands.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-dot"></div>
+      <h3>Leak detection & repair</h3>
+      <p>We find leaks fast and fix them right—saving you money and preventing water damage.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-dot"></div>
+      <h3>Drain & valve service</h3>
+      <p>Drain cleaning and valve replacement to keep your plumbing running smoothly.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-dot"></div>
+      <h3>Water pressure solutions</h3>
+      <p>Diagnose and resolve low or inconsistent water pressure throughout your home.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-dot"></div>
+      <h3>Bathroom & kitchen remodels</h3>
+      <p>Full remodel plumbing with expert installation and a clean, professional finish.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="testimonials">
+  <div class="testimonials-inner">
+    <div class="testimonials-header">
+      <div class="section-label">Reviews</div>
+      <h2 class="section-title">What customers are saying</h2>
+      <div class="review-count">★★★★★ &nbsp;81 five-star Google reviews</div>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <blockquote>"If in need of a plumber, look no further than Jeff Smith! He is readily available, extremely knowledgeable, and affordable. As a property manager in Big Sky, Jeff has always had my back—there's nobody I'd recommend more."</blockquote>
+        <div class="testimonial-author">Jordan G.</div>
+        <div class="testimonial-role">Property Manager, Big Sky</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <blockquote>"Jeff is super awesome! He was on time, very friendly, and his estimates are great. He even came back the same day to help with another issue. We're definitely using him for all future jobs."</blockquote>
+        <div class="testimonial-author">Eric F.</div>
+        <div class="testimonial-role">Bozeman homeowner</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <blockquote>"Jeff and Barb are an amazing team. From the first phone call to completion, the whole experience was exceptional. Expert problem solving with a down-to-earth manner. Truly the best in the west!"</blockquote>
+        <div class="testimonial-author">Montana local</div>
+        <div class="testimonial-role">Verified Google review</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="contact">
+  <div class="contact-card">
+    <div class="section-label">Get in touch</div>
+    <h2 class="section-title">Ready to get it fixed?</h2>
+    <p class="section-sub">Call Jeff directly. No hold music, no runaround—just a local plumber who picks up.</p>
+    <a href="tel:4065812584" class="contact-phone">406-581-2584</a>
+    <div class="contact-availability">Available for same-day service</div>
+    <a href="tel:4065812584" class="btn-primary">Call now</a>
+    <div class="contact-area">Serving Bozeman, Big Sky, and surrounding Montana areas</div>
+  </div>
+</section>
+
+
+<footer>
+  <p>&copy; 2024 Service Plumbing Pro &nbsp;·&nbsp; Bozeman, MT &nbsp;·&nbsp; 406-581-2584</p>
+</footer>
+
+
+</body>
+</html>
